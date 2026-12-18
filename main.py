@@ -33,6 +33,7 @@ app.add_middleware(
 )
 
 from fastapi.staticfiles import StaticFiles
+os.makedirs("static", exist_ok=True)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # --- БАЗА ДАННЫХ ---
