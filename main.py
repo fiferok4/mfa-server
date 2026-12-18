@@ -193,6 +193,12 @@ async def run_bot():
 
 # --- ЗАПУСК СЕРВЕРА И БОТА ВМЕСТЕ ---
 if __name__ == "__main__":
-    loop = asyncio.get_event_loop()
-    loop.create_task(run_bot())
-    uvicorn.run(app, host="0.0.0.0", port=8080)
+    async def start_all():
+        # Запускаем бота в фоне
+        asyncio.create_task(run_bot())
+        # Запускаем сервер
+        config = uvicorn.Config(app, host="0.0.0.0", port=8080)
+        server = uvicorn.Server(config)
+        await server.serve()
+
+    asyncio.run(start_all())
