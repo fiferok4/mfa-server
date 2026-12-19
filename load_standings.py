@@ -18,7 +18,7 @@ genesis = [
     ("Genesis Division", "Group 1", 10, "Inter Miami", 3, 1, 0, 2, 6, 6, 0, 0, 33.3),
     ("Genesis Division", "Group 1", 11, "Wolverhampton Wanderers", 3, 1, 0, 2, 5, 7, -2, 33.3),
     ("Genesis Division", "Group 1", 12, "Al Qadsiah", 1, 0, 1, 0, 4, 4, 0, 33.3),
-    ("Genesis Division", "Group 1", 13, "SS Lazio", 1, 0, 1, 3, 9, 14, -5, 8.3),
+    ("Genesis Division", "Group 1", 13, "SS Lazio", 1, 4, 0, 1, 3, 9, 14, -5, 8.3),
     ("Genesis Division", "Group 1", 14, "Newcastle United", 0, 0, 0, 0, 0, 0, 0, 0.0),
     ("Genesis Division", "Group 1", 15, "Paris FC", 0, 0, 0, 2, 4, 8, -4, 0.0),
     ("Genesis Division", "Group 1", 16, "Leeds United", 0, 0, 0, 2, 2, 6, -4, 0.0),
