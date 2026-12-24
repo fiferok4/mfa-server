@@ -1,5 +1,10 @@
 {
   "provider": "node",
+  "phases": {
+    "install": {
+      "commands": ["npm install"]
+    }
+  },
   "deploy": {
     "startCommand": "node MFAgame/sync_challenge_place.js"
   }
