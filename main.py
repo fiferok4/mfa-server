@@ -362,7 +362,7 @@ async def process_team2(message: types.Message, state: FSMContext):
             raise HTTPException(status_code=401, detail="Нет данных авторизации")
         user_data = verify_telegram_data(x_init_data)
         if not user_data:
-        raise HTTPException(status_code=403, detail="Неверные данные")
+            raise HTTPException(status_code=403, detail="Неверные данные")
 
     user_id = user_data['id']
     conn = sqlite3.connect('game.db')
