@@ -1,0 +1,13 @@
+{
+  "name": "mfa-sync",
+  "version": "1.0.0",
+  "description": "Challenge Place sync for MFA Game",
+  "main": "sync_challenge_place.js",
+  "scripts": {
+    "start": "node sync_challenge_place.js"
+  },
+  "dependencies": {
+    "challenge-place-client": "^1.0.0",
+    "axios": "^1.6.0"
+  }
+}
