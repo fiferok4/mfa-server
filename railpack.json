@@ -1,0 +1,6 @@
+{
+  "provider": "node",
+  "deploy": {
+    "startCommand": "node sync_challenge_place.js"
+  }
+}
