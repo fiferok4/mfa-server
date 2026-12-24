@@ -513,5 +513,4 @@ async def start_all():
     await server.serve()
 
 if __name__ == "__main__":
-    asyncio.run(start_all())
-    # update
+    asyncio.run(start_all()) 
