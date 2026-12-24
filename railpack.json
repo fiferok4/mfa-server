@@ -1,6 +1,6 @@
 {
   "provider": "node",
   "deploy": {
-    "startCommand": "node sync_challenge_place.js"
+    "startCommand": "node MFAgame/sync_challenge_place.js"
   }
 }
