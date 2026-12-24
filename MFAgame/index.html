@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Игровой Центр</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js?v=7.2"></script>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="user-info"><span id="username">Игрок</span></div>
+        <div class="balance">💰 <span id="user-balance">0</span> MFACoins</div>
+    </header>
+
+    <main class="app-content">
+
+        <!-- ВКЛАДКА 1: ПРОФИЛЬ -->
+        <section id="screen-profile" class="screen active">
+            <div class="club-title-box">
+                <h2 id="prof-club">Загрузка...</h2>
+                <p id="prof-balance" class="club-balance">Баланс: ...</p>
+            </div>
+
+            <div class="match-switch">
+                <button class="match-switch-btn active" data-match="upcoming">Предстоящие матчи</button>
+                <span class="match-divider"></span>
+                <button class="match-switch-btn" data-match="played">Последние матчи</button>
+            </div>
+            <div id="matches-container" class="matches-box">
+                <ul id="prof-matches-list" class="match-list"></ul>
+            </div>
+
+            <div class="profile-switch">
+                <button class="profile-switch-btn active" data-tab="players">Мои игроки</button>
+                <button class="profile-switch-btn" data-tab="stats">Статистика</button>
+            </div>
+
+            <div id="players-container" class="players-box active">
+                <table class="players-table">
+                    <thead><tr><th>Игрок</th><th>Голы</th><th>Ассисты</th></tr></thead>
+                    <tbody id="players-tbody"></tbody>
+                </table>
+            </div>
+
+            <div id="stats-container" class="stats-box">
+                <table class="stats-table">
+                    <thead><tr><th>Игрок</th><th>Голы</th><th>Ассисты</th><th>Матчи</th></tr></thead>
+                    <tbody id="stats-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: КОЛЕСО -->
+        <section id="screen-wheel" class="screen">
+            <div class="tabs-container">
+                <button class="tab-btn active" data-type="def">Защита (30к)</button>
+                <button class="tab-btn" data-type="mid">Полузащита (40к)</button>
+                <button class="tab-btn" data-type="att">Атака (50к)</button>
+            </div>
+            <div class="wheel-wrapper">
+                <canvas id="wheelCanvas" width="600" height="600"></canvas>
+                <div class="pointer"></div>
+            </div>
+            <div class="controls">
+                <button id="spin-btn" class="spin-button">Крутить - 30 000 MFACoins</button>
+            </div>
+            <p id="spin-limit-msg" style="color:#f87171;font-size:14px;margin-top:10px;"></p>
+        </section>
+
+        <!-- ВКЛАДКА 3: ТАБЛИЦЫ -->
+        <section id="screen-tables" class="screen">
+            <h2>Турнирные таблицы</h2>
+
+            <div class="division-tabs">
+                <button class="div-tab active" data-div="Genesis Division">Genesis</button>
+                <button class="div-tab" data-div="Ascendant Division">Ascendant</button>
+                <button class="div-tab" data-div="Sovereign Division">Sovereign</button>
+                <button class="div-tab" data-div="Imperium Division">Imperium</button>
+            </div>
+
+            <div class="table-mode-tabs">
+                <button class="table-mode-btn active" data-mode="table">Таблица</button>
+                <button class="table-mode-btn" data-mode="scorers">Бомбардиры</button>
+                <button class="table-mode-btn" data-mode="assisters">Ассисты</button>
+            </div>
+
+            <div class="table-container" id="standings-container"></div>
+            <div class="table-container" id="top-players-container" style="display:none;"></div>
+        </section>
+
+        <!-- ВКЛАДКА 4: КУБКИ -->
+        <section id="screen-cups" class="screen">
+            <h2>Кубки дивизионов</h2>
+
+            <div class="cup-tabs">
+                <button class="cup-tab active" data-cup="Genesis Cup">Genesis Cup</button>
+                <button class="cup-tab" data-cup="Ascendant Cup">Ascendant Cup</button>
+                <button class="cup-tab" data-cup="Sovereign Cup">Sovereign Cup</button>
+                <button class="cup-tab" data-cup="Imperium Cup">Imperium Cup</button>
+                <button class="cup-tab" data-cup="Chaos Cup">Chaos Cup</button>
+            </div>
+
+            <div class="cup-container" id="cup-container"></div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-screen="screen-profile">👤 Профиль</button>
+        <button class="nav-btn" data-screen="screen-wheel">🎡 Колесо</button>
+        <button class="nav-btn" data-screen="screen-tables">📊 Таблицы</button>
+        <button class="nav-btn" data-screen="screen-cups">🏆 Кубки</button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
